@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src data: blob:;script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: https:;connect-src 'self' https://*.supabase.co;frame-src about: https://www.youtube-nocookie.com https://docs.google.com https://drive.google.com;worker-src 'self';manifest-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src data: blob:;script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: https:;connect-src 'self' https://rkxgmeanddbwfszyxbsa.supabase.co;frame-src about: https://www.youtube-nocookie.com https://docs.google.com https://drive.google.com;worker-src 'self';manifest-src 'self';base-uri 'none';form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0c111b">
 <meta name="description" content="عرين: أكاديمية عربية لتعلّم الأمن السيبراني والبرمجة من الصفر بمسارات واختبارات ومختبرات تفاعلية.">
@@ -301,7 +301,7 @@ function logos(){document.querySelectorAll('.ls').forEach(e=>e.innerHTML=`<span 
 function applyCfg(p){CF={...D0,...p};CF.name=String(CF.name).slice(0,30);CF.tag=String(CF.tag).slice(0,60);document.title=CF.name+' — '+CF.tag;
  const font=FONTS[CF.font]?CF.font:'Cairo';let lk=$('#fl');if(!lk){lk=document.createElement('link');lk.id='fl';lk.rel='stylesheet';document.head.appendChild(lk)}lk.href='https://fonts.googleapis.com/css2?family='+FONTS[font]+'&display=swap';
  const g=k=>hx(CF[k])||D0[k];let css=`:root{--ac:${g('acc')};--r:${Math.min(30,Math.max(0,+CF.rad||16))}px}html{font-size:${Math.min(130,Math.max(80,+CF.fs||100))}%}body{font-family:'${font}',system-ui,sans-serif}:root:not([data-t=light]){--bg:${g('bg')};--cd:${g('cd')};--tx:${g('tx')}}:root[data-t=light]{--bg:${g('lbg')};--cd:${g('lcd')};--tx:${g('ltx')}}.lt{background:linear-gradient(135deg,${g('lg1')},${g('lg2')})}`;
- if(imgOk(CF.bgImg))css+=`body{background-image:linear-gradient(color-mix(in srgb,var(--bg) 52%,transparent),color-mix(in srgb,var(--bg) 70%,transparent)),url("${CF.bgImg}");background-size:cover;background-position:center;background-attachment:fixed}.card{background:color-mix(in srgb,var(--cd) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}`;
+ if(imgOk(CF.bgImg))css+=`body{background-image:linear-gradient(color-mix(in srgb,var(--bg) 52%,transparent),color-mix(in srgb,var(--bg) 70%,transparent)),url("${CF.bgImg}");background-size:cover;background-position:center;background-attachment:fixed}.card{background:color-mix(in srgb,var(--cd) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}`;
  if(imgOk(CF.authBg))css+=`#auth{background:linear-gradient(color-mix(in srgb,var(--bg) 68%,transparent),color-mix(in srgb,var(--bg) 94%,transparent)),url("${CF.authBg}") center/cover}`;
  let s=$('#cust');if(!s){s=document.createElement('style');s.id='cust';document.head.appendChild(s)}s.textContent=css;logos()}
 
@@ -384,7 +384,6 @@ async function doReg(){const n=$('#nm').value.trim().replace(/\s+/g,' '),p=getPh
   if(code)try{const k=await rpc('redeem',{p_token:st.tok,p_code:code});if(k.ok){U=k.user;await loadContent()}else GM=k.err==='used'?'هذا الكود مستخدم من قبل ولا يمكن استخدامه مرة أخرى.':k.err==='locked'?'محاولات كثيرة، حاول بعد 10 دقائق.':'كود التفعيل غير صحيح. تأكد منه وأدخله من جديد.'}catch(e){}
   enter(true)}catch(e){ld(false);err('تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.')}}
 async function doLogin(){const w=$('#pwd').value;
- if(w.length>=8&&!$('#ph').value&&(await rpc('a_login',{pkey:w}).catch(()=>({}))).ok){ld(true,'جار فتح لوحة الإدارة...');setTimeout(()=>{ld(false);openAdmin(w)},0);return}
  const p=getPhone();if(p.e)return err(p.e);if(!w)return err('اكتب كلمة المرور.');
  ld(true,'جار تسجيل الدخول...');
  try{const r=await rpc('login',{p_dial:p.dial,p_phone:p.phone,p_pw:await pwh(p.dial,p.phone,w),p_ua:navigator.userAgent});
@@ -428,7 +427,7 @@ function ntc(list){list=list||[];st.notes=st.notes||[];const first=st.nid===unde
  st.nid=Math.max(st.nid||0,0,...list.map(n=>n.id));st.notes.sort((a,b)=>b.ts-a.ts);st.notes=st.notes.slice(0,40);save();dot()}
 function panel(){const p=$('#np'),o=!p.classList.contains('open');p.classList.toggle('open',o);$('#ov').classList.toggle('open',o);if(o)nlist()}
 function nlist(){const L=(st.notes||[]).slice().sort((a,b)=>b.ts-a.ts);
- $('#nl').innerHTML=L.length?L.map((n,i)=>`<div class="nt${n.r?'':' un'}" id="n${String(n.id).replace('.','_')}" style="animation-delay:${i*45}ms"><i class="nd"></i><div class="nb"><b>${esc(n.t)}</b><p>${esc(n.b)}</p><small>${ago(n.ts)}</small></div><div class="na">${n.r?'':`<button onclick="nr('${n.id}')">${ic('chk')}<span>تم القراءة</span></button>`}<button class="dl" onclick="nx('${n.id}')">${ic('trash')}<span>حذف</span></button></div></div>`).join(''):'<p class="mu" style="text-align:center;padding:26px 0">لا توجد تنبيهات</p>'}
+ $('#nl').innerHTML=L.length?L.map((n,i)=>`<div class="nt${n.r?'':' un'}" id="n${String(n.id).replace('.','_')}" style="animation-delay:${i*45}ms"><i class="nd"></i><div class="nb"><b>${esc(n.t)}</b><p>${esc(n.b)}</p><small>${ago(n.ts)}</small></div><div class="na">${n.r?'':`<button onclick="nr('${String(n.id).replace(/[^\w-]/g,'')}')">${ic('chk')}<span>تم القراءة</span></button>`}<button class="dl" onclick="nx('${String(n.id).replace(/[^\w-]/g,'')}')">${ic('trash')}<span>حذف</span></button></div></div>`).join(''):'<p class="mu" style="text-align:center;padding:26px 0">لا توجد تنبيهات</p>'}
 const nid=id=>'n'+String(id).replace('.','_');
 function nr(id){const n=(st.notes||[]).find(x=>String(x.id)===String(id));if(!n)return;n.r=1;save();dot();const e=$('#'+nid(id));if(e){e.classList.remove('un');const b=e.querySelector('.na button');if(b&&!b.classList.contains('dl'))b.remove()}}
 function nx(id){const e=$('#'+nid(id));if(e)e.classList.add('out');setTimeout(()=>{st.notes=(st.notes||[]).filter(x=>String(x.id)!==String(id));save();dot();nlist()},380)}
@@ -476,7 +475,7 @@ set(){const s=acc()?'<b class="clk"></b>':'غير مشترك';
 <button class="sr" onclick="askN()"><span>${ic('bell')} إشعارات الهاتف</span>${ic('chev')}</button>
 <button class="sr" onclick="shr()"><span>${ic('share')} مشاركة التطبيق</span>${ic('chev')}</button>
 <button class="sr" onclick="waOpen('السلام عليكم، أنا '+U.name+' (+'+U.dial+' '+U.phone+') وأحتاج مساعدة في '+CF.name)"><span>${ic('chat')} الدعم عبر واتساب</span>${ic('chev')}</button></div>
-${window.lockCard?lockCard():''}
+${window.secCard?secCard():''}${window.lockCard?lockCard():''}
 <button class="card cont" style="color:var(--rd)" onclick="out()">${ic('out')}<div>تسجيل الخروج</div></button>
 <p class="mu" style="text-align:center"><small>المطوّر وصاحب المنصة: خالد الريمي</small></p>`;
  selP(sel);$('#dk').checked=document.documentElement.dataset.t!=='light';$('#dk').onchange=e=>setTheme(e.target.checked?'dark':'light')}};
@@ -1044,21 +1043,28 @@ function typing(){const d=document.createElement('div');d.className='ai-ty';d.in
 const cpB=(b,t)=>{const c=document.createElement('button');c.className='cpb';c.type='button';c.innerHTML='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>نسخ</span>';c.onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}c.classList.add('ok');c.querySelector('span').textContent='تم النسخ';try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}setTimeout(()=>{c.classList.remove('ok');c.querySelector('span').textContent='نسخ'},1600)};b.appendChild(c)};
 function reveal(t){return new Promise(ok=>{const b=bub('bot','');$$('#aim').appendChild(b);let i=0;const n=Math.max(3,Math.ceil(t.length/80));const st=()=>{i=Math.min(t.length,i+n);b.innerHTML=md(t.slice(0,i));scr();if(i<t.length)setTimeout(st,26);else{cpB(b,t);scr();ok()}};st()})}
 function fail(msg,q){const b=bub('bot err',`<p>${esc(msg).replace(/\n/g,'<br>')}</p>`);const r=document.createElement('button');r.className='rt';r.textContent='إعادة المحاولة';r.onclick=()=>{const p=b.previousElementSibling;if(p&&p.classList.contains('me'))p.remove();b.remove();send(q)};b.appendChild(r);$$('#aim').appendChild(b);scr(true)}
-async function probe(){const u=String(SB.url).replace(/\/$/,'')+'/functions/v1/areen-ai';try{const r=await fetch(u),j=await r.json().catch(()=>null);return j&&j.fn==='areen-ai'?'الدالة تعمل (gemini: '+(j.gemini?'جاهز':'المفتاح مفقود')+')، المشكلة مؤقتة.':'ردّ الخادم HTTP '+r.status+' بدون هوية الدالة.'}catch(e){try{await fetch(u,{mode:'no-cors'});return 'الخادم يصل لكن المتصفح منع قراءة الرد (CORS): الدالة غير منشورة باسم areen-ai أو توقفت عند الإقلاع، راجع Logs.'}catch(e2){return 'لا يصل هذا الجهاز إلى '+new URL(u).host+' (شبكة أو حظر).'}}}
+async function probe(){const u=String(SB.url).replace(/\/$/,'')+'/functions/v1/areen-ai';try{const r=await fetch(u),j=await r.json().catch(()=>null);return j&&j.fn==='areen-ai'?'الدالة تعمل (Gemini: '+(j.gemini?'المفتاح موجود':'المفتاح مفقود')+').':'ردّ الخادم HTTP '+r.status+' بدون هوية الدالة.'}catch(e){try{await fetch(u,{mode:'no-cors'});return 'الخادم يصل لكن المتصفح منع قراءة الرد (CORS): الدالة غير منشورة باسم areen-ai أو توقفت عند الإقلاع.'}catch(e2){return 'لا يصل هذا الجهاز إلى '+new URL(u).host+' (شبكة أو حظر).'}}}
+const AIE={gemini_key:'مفتاح Gemini غير صالح أو مقيَّد. أبلغ المدير.',gemini_quota:'تجاوز حد استخدام Gemini مؤقتاً. حاول بعد دقيقة.',gemini_model:'نموذج Gemini غير متاح لهذا المفتاح. أبلغ المدير.',gemini_down:'خدمة Gemini مشغولة الآن. حاول بعد قليل.',auth:'انتهت جلستك، سجّل الدخول من جديد.',rate:'أرسلت رسائل كثيرة بسرعة، انتظر قليلاً.',off:'المساعد متوقف مؤقتاً من الإدارة.',not_configured:'المساعد غير مفعّل بعد: مفتاح GEMINI_API_KEY غير موجود في Supabase.',origin:'هذا الموقع غير مسموح له بالوصول للمساعد.',bad:'تعذّر فهم الرسالة، أعد كتابتها.',server:'خطأ داخلي في الدالة، راجع Logs.',upstream:'ردّ غير متوقع من Gemini.'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function callAI(){const url=String(SB.url).replace(/\/$/,'')+'/functions/v1/areen-ai';let le=null;
+ for(let a=0;a<3;a++){if(!navigator.onLine)throw{k:'offline'};const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),28000);
+  try{const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:st.tok,messages:H.slice(-12)}),signal:ctl.signal});clearTimeout(to);const j=await res.json().catch(()=>({}));
+   if(res.ok&&j.reply)return j;
+   const tr=res.status>=500&&!/^(not_configured|gemini_key|gemini_model)$/.test(j.err||'');le={k:'http',st:res.status,j};if(!tr||a===2)throw le}
+  catch(e){clearTimeout(to);if(e&&e.k==='http')throw e;le={k:e&&e.name==='AbortError'?'timeout':'net',e};if(a===2)throw le}
+  await wait(1100*(a+1)+Math.random()*400)}
+ throw le}
+async function errTxt(e){e=e||{};if(e.k==='offline')return 'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.';if(e.k==='timeout')return 'تأخر الرد أكثر من 28 ثانية (بطء شبكة أو ضغط على الخادم). أعد المحاولة.';if(e.k==='net')return 'تعذّر الوصول إلى الخادم.\n'+await probe();const j=e.j||{},s=e.st||0;return (AIE[j.err]||(s===404?'الدالة areen-ai غير موجودة في هذا المشروع.':s>=500?'خطأ في الخادم.':'تعذّر الرد.'))+'\n[HTTP '+s+(j.err?' · '+j.err:'')+(j.msg?' · '+j.msg:'')+']'}
 async function send(q){q=String(q||$$('#aiq').value).trim();if(!q||BUSY)return;if(Date.now()-LAST<900)return;LAST=Date.now();
  if(!SB.url)return toast('المساعد يحتاج ربط الموقع بقاعدة البيانات');
  BUSY=1;$$('#aisb').disabled=true;const qi=$$('#aiq');qi.value='';qi.style.height='auto';$$('#aic').style.display='none';
  H.push({r:'u',t:q.slice(0,1500)});saveH();$$('#aim').appendChild(bub('me','<p>'+esc(q).replace(/\n/g,'<br>')+'</p>'));scr(true);const ty=typing();
- try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),50000);
-  const res=await fetch(String(SB.url).replace(/\/$/,'')+'/functions/v1/areen-ai',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:st.tok,messages:H.slice(-12)}),signal:ctl.signal});clearTimeout(to);
-  const j=await res.json().catch(()=>({}));ty.remove();
-  if(res.ok&&j.reply){H.push({r:'b',t:String(j.reply)});saveH();await reveal(String(j.reply))}
-  else{H.pop();saveH();fail((res.status===401?'انتهت جلستك، سجّل الدخول من جديد.':res.status===429?'أرسلت رسائل كثيرة بسرعة، انتظر قليلاً ثم حاول.':res.status===403?'المساعد متوقف مؤقتاً من الإدارة.':res.status===503?'المساعد غير مفعّل بعد: مفتاح GEMINI_API_KEY غير موجود في Supabase.':res.status===404?'الدالة areen-ai غير موجودة في هذا المشروع.':'تعذّر الرد الآن.')+'\n[HTTP '+res.status+(j.err?' · '+j.err:'')+']',q)}}
- catch(e){ty.remove();H.pop();saveH();const why=e&&e.name==='AbortError'?'تأخر الرد أكثر من 50 ثانية.':await probe();fail('تعذّر الاتصال بالمساعد.\n'+why+'\n['+(e&&e.name||'')+': '+(e&&e.message||'')+']',q)}
+ try{const j=await callAI();ty.remove();H.push({r:'b',t:String(j.reply)});saveH();await reveal(String(j.reply))}
+ catch(e){ty.remove();H.pop();saveH();fail(await errTxt(e),q)}
  BUSY=0;$$('#aisb').disabled=false;head()}
-function mount(){const a=cfgA(),on=U&&a.on!=='0';let f=$$('#aifab');
+function mount(){const a=cfgA(),on=!!(U&&acc()&&!GATE&&a.on!=='0');let f=$$('#aifab');
  if(!on){if(f)f.remove();if(OPEN)close(true);return}
- if(!f){f=document.createElement('button');f.id='aifab';f.setAttribute('aria-label','مساعد عرين');f.innerHTML=SVG.spark;f.onclick=open;document.body.appendChild(f)}
+ if(!f){f=document.createElement('button');f.id='aifab';f.setAttribute('aria-label','مساعد عرين');f.innerHTML=SVG.spark;f.onclick=open;document.body.appendChild(f);window.fabInit&&fabInit(f)}
  f.title=a.name;f.style.setProperty('--a1',col(a.c1,AD.c1));f.style.setProperty('--a2',col(a.c2,AD.c2));if($$('#ai')){vars();head()}}
 window.aiOpen=open;window.aiMount=mount;
 const e0=enter;enter=function(x){e0(x);mount()};
@@ -1138,6 +1144,54 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.no
 /* انتقالات ناعمة */
 const anim=()=>{const v=$$('#v');if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches)return;v.classList.remove('pgi');void v.offsetWidth;v.classList.add('pgi')};
 ['go','lec','crs'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){const r=f.apply(this,arguments);anim();return r}});
+})()</script>
+<style>
+#aifab{touch-action:none;-webkit-user-select:none;user-select:none;animation:fabin .5s cubic-bezier(.2,.9,.25,1.2) both}@keyframes fabin{from{opacity:0;transform:scale(.4)}}#aifab.dg{transition:none!important;transform:scale(1.08);cursor:grabbing}#aifab.sn{transition:left .38s cubic-bezier(.2,.9,.25,1.15),top .38s cubic-bezier(.2,.9,.25,1.15)}
+@media(prefers-reduced-motion:reduce){#aifab{animation:none}#aifab.sn{transition:none}}
+#net{position:fixed;top:0;left:0;right:0;z-index:2147482000;transform:translateY(-110%);transition:transform .3s;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;text-align:center;font-size:.82rem;font-weight:700;color:#fff;background:#b91c1c}#net.on{transform:none}#net.ok{background:#15803d}
+.tip{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:10px 0;border-radius:16px;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));background:color-mix(in srgb,var(--ac) 9%,var(--cd));font-size:.88rem;line-height:1.7}.tip b{color:var(--ac)}.tip button{margin-inline-start:auto;background:none;border:0;color:var(--mu);font-size:1.2rem;padding:0 4px}
+.sg{display:grid;gap:9px;margin:10px 0}.sg div{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}.sg i{font-style:normal;font-weight:700}.sg .g{color:var(--ac)}.sg .w{color:#f59e0b}.sg .b{color:#f87171}
+</style>
+<script>(()=>{
+const $$=s=>document.querySelector(s),rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- زر المساعد: سحب وإفلات مع حفظ الموضع داخل الحدود الآمنة ---- */
+window.fabInit=f=>{if(f.dataset.d)return;f.dataset.d=1;const K='areen_fab';
+ const pr=document.createElement('div');pr.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(pr);
+ const ins=()=>{const s=getComputedStyle(pr);return{t:parseFloat(s.paddingTop)||0,r:parseFloat(s.paddingRight)||0,b:parseFloat(s.paddingBottom)||0,l:parseFloat(s.paddingLeft)||0}};
+ const lim=()=>{const v=window.visualViewport,W=innerWidth,H=v?v.height:innerHeight,i=ins(),w=f.offsetWidth||54,h=f.offsetHeight||54,nv=document.querySelector('nav'),nt=nv&&nv.offsetParent!==null?nv.getBoundingClientRect().top:H-64;return{x0:8+i.l,x1:W-w-8-i.r,y0:8+i.t+60,y1:Math.max(8+i.t+60,Math.min(H-8-i.b-h,nt-h-10))}};
+ let p={x:0,y:.78};try{p=Object.assign(p,JSON.parse(localStorage.getItem(K)))}catch(e){}
+ const put=(x,y)=>{f.style.left=x+'px';f.style.top=y+'px';f.style.bottom='auto';f.style.right='auto'};
+ const apply=()=>{const L=lim();put(L.x0+p.x*(L.x1-L.x0),L.y0+p.y*(L.y1-L.y0))};apply();
+ addEventListener('resize',apply);addEventListener('orientationchange',()=>setTimeout(apply,250));if(window.visualViewport)visualViewport.addEventListener('resize',apply);
+ let sx,sy,ox,oy,mv=0,id=null;
+ f.addEventListener('pointerdown',e=>{id=e.pointerId;sx=e.clientX;sy=e.clientY;const r=f.getBoundingClientRect();ox=r.left;oy=r.top;mv=0;f.classList.remove('sn');try{f.setPointerCapture(id)}catch(x){}});
+ f.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=1;f.classList.add('dg');const L=lim();put(Math.min(L.x1,Math.max(L.x0,ox+dx)),Math.min(L.y1,Math.max(L.y0,oy+dy)))});
+ const end=e=>{if(id!==e.pointerId)return;id=null;f.classList.remove('dg');if(!mv)return;const L=lim(),r=f.getBoundingClientRect(),cx=r.left+r.width/2,right=cx>innerWidth/2;p.x=right?1:0;p.y=Math.min(1,Math.max(0,(r.top-L.y0)/Math.max(1,L.y1-L.y0)));try{localStorage.setItem(K,JSON.stringify(p))}catch(x){}f.classList.add('sn');apply();f._m=1;setTimeout(()=>{f._m=0},350);try{navigator.vibrate&&navigator.vibrate(6)}catch(x){}};
+ f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+ const op=f.onclick;f.onclick=e=>{if(f._m||mv){mv=0;return}op&&op.call(f,e)}};
+const gt=window.gate;if(typeof gt==='function')window.gate=function(){const r=gt.apply(this,arguments);try{window.aiMount&&aiMount()}catch(e){}return r};
+/* ---- مؤشر الاتصال ---- */
+const nb=document.createElement('div');nb.id='net';nb.setAttribute('role','status');nb.setAttribute('aria-live','polite');document.body.appendChild(nb);let t0;
+const show=(m,ok)=>{clearTimeout(t0);nb.textContent=m;nb.className='on'+(ok?' ok':'');if(ok)t0=setTimeout(()=>nb.className='',2200)};
+addEventListener('offline',()=>show('أنت غير متصل بالإنترنت — بعض الميزات متوقفة'));addEventListener('online',()=>show('عاد الاتصال ✓',1));if(!navigator.onLine)show('أنت غير متصل بالإنترنت — بعض الميزات متوقفة');
+/* ---- بطاقة الأمان في الإعدادات ---- */
+window.secCard=()=>{const u=(typeof U!=='undefined'?U:null),on=navigator.onLine,l=(()=>{try{return JSON.parse(localStorage.getItem('areen_lock'))}catch(e){return null}})();
+ const exp=u&&u.exp?new Date(u.exp):null,days=exp?Math.ceil((exp-Date.now())/864e5):null;
+ const row=(a,b,c)=>`<div><span>${a}</span><i class="${c}">${b}</i></div>`;
+ return `<div class="card" style="padding:14px"><h3 style="margin:0 0 4px">الأمان والاتصال</h3><div class="sg">${row('الاتصال',on?'متصل':'غير متصل',on?'g':'b')}${row('الاتصال المشفّر (HTTPS)',location.protocol==='https:'?'مفعّل':'غير مشفّر',location.protocol==='https:'?'g':'b')}${row('الجلسة',u?'نشطة':'غير مسجّل',u?'g':'b')}${row('الاشتراك',exp?(days>0?'ينتهي بعد '+days+' يوماً':'منتهٍ'):(u&&u.active?'دائم':'—'),exp&&days<=7?'w':'g')}${row('قفل التطبيق',l&&l.h?'مفعّل':'غير مفعّل',l&&l.h?'g':'w')}${row('البصمة/الوجه',l&&l.bio?'مفعّل':'غير مفعّل',l&&l.bio?'g':'w')}</div><small class="mu">لا تشارك كلمة المرور أو كود التفعيل مع أحد، ولا يطلبهما أي مسؤول منك.</small></div>`};
+/* ---- نصيحة أمنية يومية ---- */
+const TIPS=['استخدم كلمة مرور طويلة (12 حرفاً فأكثر) ولا تكررها في أكثر من موقع.','لا تفتح روابط وصلتك من مجهول، وتحقق من اسم النطاق قبل إدخال أي بيانات.','فعّل التحقق بخطوتين في بريدك وحساباتك المهمة.','حدّث نظام جوالك وتطبيقاتك باستمرار، فأغلب الاختراقات تستغل ثغرات قديمة.','لا تثبّت تطبيقات من خارج المتجر الرسمي.','الشبكات العامة غير موثوقة: تجنّب إدخال كلمات المرور عليها دون VPN.','لا تشارك رموز التحقق (OTP) مع أي شخص حتى لو ادّعى أنه من الدعم.','انسخ ملفاتك المهمة احتياطياً بانتظام، فهو أفضل دفاع ضد برامج الفدية.','راجع صلاحيات التطبيقات في جوالك وألغِ ما لا يلزم.','كن حذراً من العروض المبالغ فيها والرسائل المستعجلة، فهي أسلوب تصيّد شائع.','استخدم مدير كلمات مرور بدل تذكّرها أو كتابتها في الملاحظات.','عند الشك في حسابك غيّر كلمة المرور فوراً وسجّل الخروج من كل الأجهزة.','قبل التدرّب على أي اختبار اختراق تأكد أنك تملك الجهاز أو لديك إذن مكتوب.','اقفل شاشة جوالك دائماً برمز أو بصمة.'];
+const tip=()=>{const v=$$('#v');if(!v||(typeof cur!=='undefined'?cur:'')!=='home'||v.querySelector('.tip'))return;const d=new Date().toISOString().slice(0,10);try{if(localStorage.getItem('areen_tip')===d)return}catch(e){}
+ const x=TIPS[Math.floor(Date.now()/864e5)%TIPS.length],el=document.createElement('div');el.className='tip';el.innerHTML='<span aria-hidden="true">🛡️</span><div><b>نصيحة أمنية</b><br></div><button aria-label="إخفاء">×</button>';el.children[1].appendChild(document.createTextNode(x));el.querySelector('button').onclick=()=>{try{localStorage.setItem('areen_tip',d)}catch(e){}el.remove()};v.insertBefore(el,v.children[1]||null)};
+const g0=window.go;if(typeof g0==='function')window.go=function(){const r=g0.apply(this,arguments);try{if(arguments[0]==='home')tip()}catch(e){}return r};
+/* ---- حد محاولات الدخول من الواجهة (الحد الحقيقي في الخادم، انظر ملف SQL) ---- */
+const dl=window.doLogin;if(typeof dl==='function')window.doLogin=async function(){const K='areen_lf',n=Date.now();let o={};try{o=JSON.parse(localStorage.getItem(K))||{}}catch(e){}o.l=(o.l||[]).filter(x=>n-x<600000);
+ if(o.l.length>=6&&n-o.l[o.l.length-1]<60000)return window.err&&err('محاولات كثيرة، انتظر دقيقة ثم أعد المحاولة.');
+ await dl.apply(this,arguments);if(!(typeof U!=='undefined'&&U)){o.l.push(Date.now())}else o.l=[];try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+/* ---- تنظيف بيانات الجهاز عند تسجيل الخروج ---- */
+const o1=window.out;if(typeof o1==='function')window.out=function(m){const me=this,a=arguments;try{['areen_ai','areen_fab','areen_lock','areen_ver','areen_lf'].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('lkok')}catch(e){}
+ try{caches.keys().then(k=>k.forEach(n=>n!=='areen-app'&&n.indexOf('areen-offline')<0&&caches.delete(n)))}catch(e){}
+ Promise.resolve(typeof kvClr==='function'?kvClr('swr_'):0).then(()=>o1.apply(me,a),()=>o1.apply(me,a))};
 })()</script>
 </body>
 </html>
