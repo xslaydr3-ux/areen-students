@@ -1,4 +1,4 @@
-const V='areen-offline-22',B=new URL('./',self.registration.scope).pathname;
+const V='areen-offline-23',B=new URL('./',self.registration.scope).pathname;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.allSettled(['','manifest.json','icon-192.png','icon-512.png'].map(p=>c.add(B+p)))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('areen-offline-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
